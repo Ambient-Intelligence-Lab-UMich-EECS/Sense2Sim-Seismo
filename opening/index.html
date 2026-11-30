@@ -279,7 +279,7 @@ a.hnode .htext strong::after { content: " ›"; color: var(--ink-3); } a.hnode:h
 <script>
 // this simulation's paper (tools/site.mjs fills it): its title, short name, its star in intro-data.js ({ g, i }) where
 // known, and its authors' scores ({ a, q, who, date }) where they are given
-window.S2S_PAPER = {"title":"Seismo: Blood Pressure Monitoring using Built-in Smartphone Accelerometer and Camera","short":"Seismo","g":4,"i":42};
+window.S2S_PAPER = {"title":"Seismo: Blood Pressure Monitoring using Built-in Smartphone Accelerometer and Camera","short":"Seismo","g":4,"i":42,"scores":{"a":4.6,"q":4.7,"who":"Junyi Zhu","date":"November 29, 2026"}};
 // what the simulator loads (tools/site.mjs): fetched in the background once the opening's scene is ready (intro.js)
 window.S2S_PRELOAD = ["../library/P02.txt","../library/HUM-adult.txt","../library/HUM-hand_right.txt","../library/PH-SchoolChair_01.txt","../world/seismo-hospital.glb.js","../kg/exp-kg.json","../media/fig-1.png","../media/fig-2.png","../media/fig-3.png","../media/fig-4.png","../media/fig-5.png","../media/fig-6.png","../media/fig-7.png","../media/fig-8.png","../media/tab-1.png","../media/use.jpg","../media/app.jpg","../media/anim.jpg","../about/assets.jpg","https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"];
 (function () {
@@ -287,9 +287,10 @@ window.S2S_PRELOAD = ["../library/P02.txt","../library/HUM-adult.txt","../librar
   try { sessionStorage.setItem("s2s-opening", study ? "study" : "plain"); } catch (e) {} // (the simulator opens here once a visit: js/feedback.js, opening)
   // the way in: the simulator, with the same address's settings (?study=1)
   document.addEventListener("DOMContentLoaded", function () { [].forEach.call(document.querySelectorAll("[data-in]"), function (a) { a.href = "../" + q + "#who"; }); });
-  // the authors' check: only where they gave scores, and never in the user study (no scores for its readers)
+  // the authors' check: out of the study always; in the study too where the authors have scored (the owner, 2026-11-29:
+  // “在正式版上记得加上分数。use study版本也要加”)
   // (out of the study it is always shown, N/A where they gave none yet: the owner, 2026-11-22: “非study模式把打分所有相关的都放上去，没分就先写NA”)
-  var P = window.S2S_PAPER; if (P) P.scored = !study;
+  var P = window.S2S_PAPER; if (P) P.scored = !study || !!P.scores;
   if (P && !study && !P.scores) document.addEventListener("DOMContentLoaded", function () {
     var h = document.querySelector("#cap-badge h2"), e = document.querySelector("#cap-badge .badgeeye"), t = document.querySelector("#cap-badge > p:last-of-type");
     if (e) e.textContent = "To be checked by the paper's authors"; if (h) h.textContent = "Its authors will go through it, page by page";

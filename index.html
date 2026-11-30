@@ -1749,7 +1749,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
       <div class="ro"><span>SCG at AO <i class="pdot sim" role="img" title="simulated by the model" aria-label="simulated"></i></span><b data-ro="scg">&ndash;</b></div>
     </div>
   </div>
-  <div class="panel shown helped rowp" data-panel="scgppg" style="left:780px;width:1020px"><div class="pt">SCG and PPG, beat by beat<button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-above" role="tooltip"><p><b>It shows</b> The chest's SCG and the finger's PPG, with AO and the APG peak marked each beat, so their gap, the PTT, is read.</p><p><b>How to read it</b> Time runs left to right: blue is the SCG in mg, red the PPG and APG, gold dots AO, red dots arrival, brackets each PTT.</p></div></div>
+  <div class="panel shown helped rowp" data-panel="scgppg" style="left:780px;width:1020px"><div class="pt">SCG and PPG, beat by beat<button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-above" role="tooltip"><p><b>It shows</b> The chest's SCG and the finger's PPG, with AO and the APG peak marked each beat, so their gap, the PTT, is read.</p><p><b>How to read it</b> Time runs left to right: blue is the SCG in mg, on a fixed scale, red the PPG and APG, gold dots AO, red dots arrival, brackets each PTT. Top right: the press scales the SCG (a harder press couples the phone to the chest; our assumption), and the place changes its lobes (Fig. 4: MA > IM on the sternum, IM > MA below the clavicle). The PPG does not change: the press is the phone's on the chest, not the fingertip's on the camera.</p></div></div>
   <div class="capsule"></div>
   <button type="button" class="btn demo">&#9654; Auto demo</button>
 </section>
@@ -2004,7 +2004,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
       <li data-step="2" data-at="panel:calib"><button type="button" class="n" aria-label="Back to step 2">2</button><span><span class="ours" title="Our words, not the paper’s">A least-squares fit gives BP = K1/PTT + K2</span> <span class="pq pcite" data-src="Fig. 5" data-pq="To convert PTT to BP, an individualized calibration of PTT to BP is generated based on reference recording with a blood pressure cuff"></span></span></li>
       <li data-step="3" data-at="panel:days"><button type="button" class="n" aria-label="Back to step 3">3</button><span><span class="ours" title="Our words, not the paper’s">Days 2 to 4: each PTT is read off the curve</span></span></li>
       <li data-step="4" data-at="ro:rmse"><button type="button" class="n" aria-label="Back to step 4">4</button><span><span class="ours" title="Our words, not the paper’s">Against the cuff: this person's error</span></span></li>
-      <li data-step="5" class="turn" data-at="ctl:calibMode"><button type="button" class="n" aria-label="Back to step 5">5</button><span><b class="yt">Your turn</b> <span class="ours" title="Our words, not the paper’s">Try the fit, the subject, the bike speed</span></span></li>
+      <li data-step="5" class="turn" data-at="ctl:calibMode"><button type="button" class="n" aria-label="Back to step 5">5</button><span><b class="yt">Your turn</b> <span class="more"><span class="ours" title="Our words, not the paper’s">Try the fit, the subject, the bike speed</span><button type="button" class="tip" aria-label="More">i</button><span class="tipbox" role="tooltip">The subjects, their readings and the cuff here are our simulation, not the paper's data: no raw data was released. Each subject's DBP range is Table 1's, and its curve is spread about the K1 and K2 we read off Fig. 5.</span></span></span></li>
     </ol>
     <div class="controls reveal" data-step="5">
       <button type="button" class="switch" data-ctl="calibMode" aria-pressed="true"><i></i>Per-person fit</button>
@@ -2017,8 +2017,8 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
       <div class="ro"><span>RMSE, days 2&ndash;4 <i class="pdot sim" role="img" title="simulated by the model" aria-label="simulated"></i></span><b data-ro="rmse">&ndash;</b></div>
     </div>
   </div>
-  <div class="panel shown helped rowp" data-panel="calib" style="left:780px;width:540px"><div class="pt">the day-1 fit<button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-above" role="tooltip"><p><b>It shows</b> One subject's day-1 readings and the least-squares curve BP = K1/PTT + K2 through them (Fig. 5), fitted for this person alone.</p><p><b>How to read it</b> Across: PTT (ms); up: DBP (mmHg); filled dots: day 1; hollow dots: days 2 to 4 by cuff; the line: the fit.</p></div></div>
-  <div class="panel shown helped rowp" data-panel="days" style="left:1340px;width:470px"><div class="pt">days 2 to 4<button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-above tip-right" role="tooltip"><p><b>It shows</b> Later readings estimated from PTT and the day-1 curve, against the cuff; the paper's R ran 0.20 to 0.77 by person (Table 1).</p><p><b>How to read it</b> Across: the readings of days 2, 3 and 4; up: DBP (mmHg); line: cuff; gold dots: estimated; the ring: the reading now.</p></div></div>
+  <div class="panel shown helped rowp" data-panel="calib" style="left:780px;width:540px"><div class="pt">the day-1 fit<button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-above" role="tooltip"><p><b>It shows</b> One subject's day-1 readings and the least-squares curve BP = K1/PTT + K2 through them (Fig. 5), fitted for this person alone. Where these points come from: our simulation, not the paper's measurements (no raw data was released). Each subject's DBP range is Table 1's, its curve spread about the K1 and K2 we read off Fig. 5, and each point is a reading the model takes.</p><p><b>How to read it</b> Across: PTT (ms); up: DBP (mmHg); filled dots: day 1; hollow dots: days 2 to 4 by cuff; the line: the fit.</p></div></div>
+  <div class="panel shown helped rowp" data-panel="days" style="left:1340px;width:470px"><div class="pt">days 2 to 4<button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-above tip-right" role="tooltip"><p><b>It shows</b> Later readings estimated from PTT and the day-1 curve, against the cuff; the paper's R ran 0.20 to 0.77 by person (Table 1). The readings, the cuff's too, are our simulation's; only the 0.20 to 0.77 is the paper's.</p><p><b>How to read it</b> Across: the readings of days 2, 3 and 4; up: DBP (mmHg); line: cuff; gold dots: estimated; the ring: the reading now.</p></div></div>
   <div class="capsule"></div>
 </section>
 
@@ -2230,6 +2230,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
     <h2>Ablation study</h2>
     <p class="ask"><b>Question</b> <span class="more">Which step of Seismo matters most for the PTT and the DBP?<button type="button" class="tip" aria-label="More">i</button><span class="tipbox" role="tooltip">Seismo's steps: the three beeps line up the two clocks, a band-pass cleans the SCG, the APG times the pulse, the IM/MA check finds AO, the median joins the beats, and each person's own fit turns PTT into DBP.</span></span></p>
     <dl class="fcw"><div class="ch"><dt>You change</dt><dd>Seismo's steps: one off at a time</dd></div></dl>
+    <p class="why box"><span class="more"><span class="ours" title="Our words, not the paper’s"><b>Our simulation</b> The paper has no ablation; these numbers are our model's.</span><button type="button" class="tip" aria-label="More">i</button><span class="tipbox" role="tooltip"><span class="ours" title="Our words, not the paper’s">Each try turns off one step in our model: the beep sync, the band-pass, the APG peak, the IM/MA check, the median or the per-person fit. Every bar and readout is our simulation's. Only the dashed line and the “Table 1 mean” are the paper's (Table 1).</span></span></span></p>
     <ol class="turns">
       <li class="turn has" data-n="1" data-at="pre:sync"><span class="n">1</span><span class="tsay"><b class="yt">Your turn</b> Press</span><span class="tctl controls"><button type="button" class="btn preset" data-preset="sync" data-to='{"sync":false,"bandpass":true,"apg":true,"imcheck":true,"median":true,"calibMode":0}' aria-pressed="false">No sync</button></span><span class="more tmore"><button type="button" class="tip" aria-label="More">i</button><span class="tipbox" role="tooltip">Without the beeps the two clocks stay about 170&nbsp;ms apart. That is about as long as the PTT itself (Challenge 1).</span></span></li>
       <li class="turn has" data-n="2" data-at="pre:apg"><span class="n">2</span><span class="tsay"><b class="yt">Your turn</b> Press</span><span class="tctl controls"><button type="button" class="btn preset" data-preset="apg" data-to='{"sync":true,"bandpass":true,"apg":false,"imcheck":true,"median":true,"calibMode":0}' aria-pressed="false">No APG</button></span><span class="more tmore"><button type="button" class="tip" aria-label="More">i</button><span class="tipbox" role="tooltip">Without the APG the pulse is timed at the PPG's own foot, which the paper takes as its arrival. On 33&nbsp;ms frames that slow turn is less sharp than the APG's peak (Challenge 2).</span></span></li>
@@ -2258,10 +2259,10 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
       <div class="ro"><span>DBP RMSE, all on <i class="pdot sim" role="img" title="simulated by the model" aria-label="simulated"></i> <i class="ppill" title="as the paper gives it">Table 1 mean 5.2 mmHg</i></span><b data-ro="rmseFull">&ndash;</b></div>
       <div class="ro"><span>Beat at the phone <i class="pdot sim" role="img" title="simulated by the model" aria-label="simulated"></i></span><b data-ro="beat">&ndash;</b></div>
     </div>
-    <p class="result"><b>What you saw</b> <span class="more"><span data-ro="saw"></span><button type="button" class="tip" aria-label="More">i</button><span class="tipbox" role="tooltip">PTT error: the rolling 30&nbsp;s median against the model's true PTT. DBP RMSE: this subject's four days, day 1 calibrating, days 2–4 tested, as the paper's protocol.</span></span><span class="rq" data-k="sync"><span class="rqt"><span class="pq" data-src="Synchronization">The Android SDK does not guarantee perfect synchronization between different sensor subsystems</span></span> <span class="pq pcite" data-src="Synchronization" data-pq="The Android SDK does not guarantee perfect synchronization between different sensor subsystems"></span></span><span class="rq" data-k="bandpass"><span class="rqt"><span class="pq" data-src="PTT Calculation">Figure 5 shows the SCG waveform captured by the accelerometer after bandpass filtering</span></span> <span class="pq pcite" data-src="PTT Calculation" data-pq="Figure 5 shows the SCG waveform captured by the accelerometer after bandpass filtering"></span></span><span class="rq" data-k="apg"><span class="rqt"><span class="pq" data-src="PTT Calculation">the peak of the APG accentuates when the pulse shows up at the finger</span></span> <span class="pq pcite" data-src="PTT Calculation" data-pq="the peak of the APG accentuates when the pulse shows up at the finger"></span></span><span class="rq" data-k="imcheck"><span class="rqt"><span class="pq" data-src="PTT Calculation">for certain SCG morphologies, in particular those recorded closer to the sternum, the MA point can have a similar prominence as the IM point</span></span> <span class="pq pcite" data-src="PTT Calculation" data-pq="for certain SCG morphologies, in particular those recorded closer to the sternum, the MA point can have a similar prominence as the IM point"></span></span><span class="rq" data-k="median"><span class="rqt"><span class="pq" data-src="PTT Calculation">the time difference is calculated for each AO and APG peak pair, with the median taken as the PTT</span></span> <span class="pq pcite" data-src="PTT Calculation" data-pq="the time difference is calculated for each AO and APG peak pair, with the median taken as the PTT"></span></span><span class="rq" data-k="calib"><span class="rqt"><span class="pq" data-src="Blood Pressure Calculation">To calculate blood pressure from the PTT, an individualized calibration for each user needs to be created</span></span> <span class="pq pcite" data-src="Blood Pressure Calculation" data-pq="To calculate blood pressure from the PTT, an individualized calibration for each user needs to be created"></span></span></p>
+    <p class="result"><b>What you saw</b> <span class="more"><span data-ro="saw"></span><button type="button" class="tip" aria-label="More">i</button><span class="tipbox" role="tooltip">PTT error: the 30&nbsp;s median against the model's true PTT, over three runs with the phone where it is and its press. DBP RMSE: this subject's four days, day 1 calibrating, days 2–4 tested, as the paper's protocol.</span></span><span class="rq" data-k="sync"><span class="rqt"><span class="pq" data-src="Synchronization">The Android SDK does not guarantee perfect synchronization between different sensor subsystems</span></span> <span class="pq pcite" data-src="Synchronization" data-pq="The Android SDK does not guarantee perfect synchronization between different sensor subsystems"></span></span><span class="rq" data-k="bandpass"><span class="rqt"><span class="pq" data-src="PTT Calculation">Figure 5 shows the SCG waveform captured by the accelerometer after bandpass filtering</span></span> <span class="pq pcite" data-src="PTT Calculation" data-pq="Figure 5 shows the SCG waveform captured by the accelerometer after bandpass filtering"></span></span><span class="rq" data-k="apg"><span class="rqt"><span class="pq" data-src="PTT Calculation">the peak of the APG accentuates when the pulse shows up at the finger</span></span> <span class="pq pcite" data-src="PTT Calculation" data-pq="the peak of the APG accentuates when the pulse shows up at the finger"></span></span><span class="rq" data-k="imcheck"><span class="rqt"><span class="pq" data-src="PTT Calculation">for certain SCG morphologies, in particular those recorded closer to the sternum, the MA point can have a similar prominence as the IM point</span></span> <span class="pq pcite" data-src="PTT Calculation" data-pq="for certain SCG morphologies, in particular those recorded closer to the sternum, the MA point can have a similar prominence as the IM point"></span></span><span class="rq" data-k="median"><span class="rqt"><span class="pq" data-src="PTT Calculation">the time difference is calculated for each AO and APG peak pair, with the median taken as the PTT</span></span> <span class="pq pcite" data-src="PTT Calculation" data-pq="the time difference is calculated for each AO and APG peak pair, with the median taken as the PTT"></span></span><span class="rq" data-k="calib"><span class="rqt"><span class="pq" data-src="Blood Pressure Calculation">To calculate blood pressure from the PTT, an individualized calibration for each user needs to be created</span></span> <span class="pq pcite" data-src="Blood Pressure Calculation" data-pq="To calculate blood pressure from the PTT, an individualized calibration for each user needs to be created"></span></span></p>
   </div>
-  <div class="panel shown helped" data-panel="tries" style="left:1340px;top:170px;width:480px;height:400px"><div class="pt">tries &middot; PTT error, <span class="lc">ms</span><button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-below tip-right" role="tooltip"><p><b>It shows</b> How far each try's PTT is from the true PTT, beside every step on, so the step that matters most stands out.</p><p><b>How to read it</b> One pair of bars a try, on a log scale; the thin lower bar is Seismo with every step on.</p></div></div>
-  <div class="panel shown helped" data-panel="parts" style="left:1340px;top:590px;width:480px;height:400px"><div class="pt">DBP RMSE by step switched off, <span class="lc">mmHg</span><button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-above tip-right" role="tooltip"><p><b>It shows</b> The DBP's RMSE over the subject's protocol with each step off, so a step that hides in the PTT shows in the DBP.</p><p><b>How to read it</b> A bar for each step switched off, grey outlines for steps not tried yet, and a dashed line for Table 1's RMSE for this subject.</p></div></div>
+  <div class="panel shown helped" data-panel="tries" style="left:1340px;top:170px;width:480px;height:400px"><div class="pt">our simulation &middot; PTT error, <span class="lc">ms</span><button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-below tip-right" role="tooltip"><p><b>It shows</b> How far each try's PTT is from the true PTT, beside every step on, so the step that matters most stands out.</p><p><b>How to read it</b> One pair of bars a try, on a log scale; the thin lower bar is Seismo with every step on. Drag the phone or its press: when you let go, each try runs again there (three 30&nbsp;s runs), and its second line gives the place and the press.</p></div></div>
+  <div class="panel shown helped" data-panel="parts" style="left:1340px;top:590px;width:480px;height:400px"><div class="pt">DBP RMSE by step switched off, <span class="lc">mmHg</span><button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-above tip-right" role="tooltip"><p><b>It shows</b> The DBP's RMSE over the subject's protocol with each step off, so a step that hides in the PTT shows in the DBP.</p><p><b>How to read it</b> A bar for each step switched off (our simulation), grey outlines for steps not tried yet, and a dashed line for Table 1's RMSE for this subject (the paper). The bars run again where you put the phone and with its press; the dashed line stays fixed: it is the paper's measurement.</p></div></div>
   <div class="capsule"></div>
 </section>
 
@@ -2294,7 +2295,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
   </div>
   <div class="panel shown helped" data-panel="chest" style="left:1430px;top:170px;width:370px;height:425px"><div class="pt">the phone on the chest<button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-below tip-right" role="tooltip"><p><b>It shows</b> Where the phone sits on the chest's left side: higher up, the SCG changes shape, as Fig. 4 shows.</p><p><b>How to read it</b> The chest from the front, cm; drag the phone between the line below the pectoral and the line below the clavicle.</p></div></div>
   <div class="panel shown helped" data-panel="methods" style="left:780px;top:170px;width:640px;height:425px"><div class="pt">one beat, three starts: R-wave, AO, S1<button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-below" role="tooltip"><p><b>It shows</b> One beat as each method sees it: only the valve's opening gives the true PTT; the R-wave adds PEP, and S1 comes too early.</p><p><b>How to read it</b> Rows ECG, SCG, heart sound and PPG, Fig. 2 drawing all but the heart sound; dashed lines mark each start, the method picked bold.</p></div></div>
-  <div class="panel shown helped" data-panel="corrBars" style="left:780px;top:605px;width:1020px;height:385px"><div class="pt">R with DBP: the paper's sources and ours<button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-above" role="tooltip"><p><b>It shows</b> The correlations the paper cites for ECG timing and AO timing, beside our study's R for each method: AO timing tracks DBP better.</p><p><b>How to read it</b> R runs right; a dot is a mean, a bar its range or ± spread; the paper's rows first, ours coloured by method.</p></div></div>
+  <div class="panel shown helped" data-panel="corrBars" style="left:780px;top:605px;width:1020px;height:385px"><div class="pt">R with DBP: the paper's sources and ours<button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-above" role="tooltip"><p><b>It shows</b> The correlations the paper cites for ECG timing and AO timing, beside our study's R for each method: AO timing tracks DBP better.</p><p><b>How to read it</b> R runs right; a dot is a mean, a bar its range or ± spread; the paper's rows first, ours coloured by method. Our rows run again where you put the phone; the paper's rows stay fixed: they are its sources' numbers.</p></div></div>
   <div class="capsule"></div>
 </section>
 
@@ -7863,7 +7864,10 @@ function s12DrawSee(g, ctx, w, h) {
   const A = s12Arrive(s12Frames(T, T.t0, T.t1, fps), hr, true, fps), apg = A.apg || T.sig.apg;
   const xL = 84, xR = w - 18, top = 50, bot = h - 44, H = bot - top;
   const B1 = [xL, top, xR - xL, H * 0.40], B2 = [xL, top + H * 0.54, xR - xL, H * 0.24], B3 = [xL, top + H * 0.80, xR - xL, H * 0.20];
-  const [l1, h1] = s12Range(scg, t0, t1), [l2, h2] = s12Range(ppg, t0, t1), [l3, h3] = s12Range(apg, t0, t1);
+  // the SCG on a fixed scale (the AO peak at the firmest press, 1.15 × scgAmp, and room round it), so the press, which
+  // scales the beat (seisCoupling), and the place, which changes its lobes (CHAIN.morphOf), show in the trace itself
+  const [a1, b1] = s12Range(scg, t0, t1), F = 1.3 * (s12Spec("scgAmp") || 10), l1 = Math.min(a1, -F), h1 = Math.max(b1, F);
+  const [l2, h2] = s12Range(ppg, t0, t1), [l3, h3] = s12Range(apg, t0, t1);
   const M1 = s12Map(B1, t0, t1, l1, h1), M2 = s12Map(B2, t0, t1, l2, h2), M3 = s12Map(B3, t0, t1, l3, h3);
   const inB = (t) => t >= t0 + 0.02 && t <= t1 - 0.02;
   // AO: the valve's opening, on the SCG's spike each beat (the chain's true AO, on the tallest point by it)
@@ -7888,6 +7892,12 @@ function s12DrawSee(g, ctx, w, h) {
   s12RowName(g, 16, B3[1] + 12, "APG", "", C.interf);
   s12Foot(g, B3, win, w, h);
   legend(g, xL, h - 18, [["AO", C.accent, 6], ["arrival (APG peak)", C.interf, 6]]);
+  // what the phone's press and place do to the SCG now: the press its size, the place its shape (Fig. 4)
+  const cp = (run.st.tissue || 0) / (s12Spec("tissue") || 1), u = +run.st.placeU || 0;
+  const pr = Math.round(Number.isFinite(+SIMS.see.ctl.press) ? +SIMS.see.ctl.press : S12_PRESS);
+  const where = typeof seisPlaceWord === "function" ? seisPlaceWord(u) : u < 0.5 ? "on the sternum" : "below the clavicle";
+  const shape = run.last && run.last.morph ? run.last.morph : u < 0.5 ? "MA > IM" : "IM > MA";
+  text(g, `press ${pr} % → SCG ×${cp.toFixed(2)}  ·  phone ${where}: ${shape}`, xR, 26, { size: 14, col: C.second, weight: 700, align: "right", font: FONT, backed: true });
 }
 const s12SeePage = {
   // the phone is the reader's: dragged on the chest (the scene's plane, SIM_MODEL.place), read by the chain as placeU
@@ -8827,6 +8837,8 @@ const S34 = (() => {
     if (k >= 3) { const p = s4Now(D); circle(g, F.X(p.ptt * 1000), F.Y(p.dbpCuff), 10, C.ink, 3); line(g, F.X(p.ptt * 1000), F.Y(p.dbpCuff), F.X(p.ptt * 1000), F.Y(clamp(p.dbpEst, yr[0], yr[1])), C.ink, 2, [4, 4]); }
     // the right column: the subject, day 1's readings, the paper's form of the curve (Fig. 5) and its two numbers
     const tx = w - 128;
+    // where the points come from: our simulation (Table 1's DBP ranges, curves about Fig. 5's), not released data
+    text(g, "our simulation", w - 16, 40, { size: 13, col: C.second, align: "right", weight: 700, font: FONT });
     text(g, `subject ${D.id}`, tx, 66, { size: 15, col: C.ink, weight: 700, font: FONT });
     text(g, `● day 1: ${n} of ${D.day1.length}`, tx, 88, { size: 13, col: C.accent, weight: 600, font: FONT });
     if (k >= 3) text(g, "○ days 2–4", tx, 108, { size: 13, col: C["ink-2"], weight: 600, font: FONT });
@@ -8850,9 +8862,9 @@ const S34 = (() => {
     if (k >= 3) {
       const now = s4Now(D);
       L.forEach((p, i) => { dot(g, F.X(i), F.Y(p.dbpEst), C.accent, 5); if (p === now) circle(g, F.X(i), F.Y(p.dbpEst), 11, C.accent, 3); });
-      if (k >= 4 && fin(D.rmse)) text(g, `RMSE ${D.rmse.toFixed(1)} mmHg${fin(D.r) ? ` · R ${D.r.toFixed(2)}` : ""}`, w - 16, 40, { size: 14, col: C.accent, align: "right", weight: 700, font: FONT });
-      legend(g, 62, h - 22, [["cuff", C.ink, 3], ["estimated from PTT", C.accent, 3]]);
-    } else legend(g, 62, h - 22, [["cuff, days 2 to 4", C.ink, 3]]);
+      if (k >= 4 && fin(D.rmse)) text(g, `simulated: RMSE ${D.rmse.toFixed(1)} mmHg${fin(D.r) ? ` · R ${D.r.toFixed(2)}` : ""}`, w - 16, 40, { size: 14, col: C.accent, align: "right", weight: 700, font: FONT });
+      legend(g, 62, h - 22, [["cuff (simulated)", C.ink, 3], ["estimated from PTT", C.accent, 3]]);
+    } else legend(g, 62, h - 22, [["cuff, days 2 to 4 (simulated)", C.ink, 3]]);
   }
   function c4Frame(st, ctx, over) { const dt = ctx.dt || 0; if (!st.sim) st.reset(); if (st.ctl.auto && !(window.__sw && window.__sw.hold)) st.tau += dt; st.sim.t += dt; return state(over); }
   Object.assign(PAGES, {
@@ -10313,35 +10325,87 @@ function ablOff(c) {
 }
 const ablIsFull = (c) => ablOff(c).length === 0;
 const ablKey = (c) => { const o = ablOff(c); return o.length === 0 ? "all" : o.length === 1 ? o[0] : "own"; };
+// a try's words: the parts off, and the person, the phone's place and its press it ran with (c.placeU, c.press)
+const ablPlaceWord = (u) => (u < 0.3 ? "sternum" : u > 0.7 ? "clavicle" : "between");
 function ablLabel(c) {
   const parts = ablOff(c).map((k) => (k === "prom" ? `IM/MA ratio ${c.promRatio} %` : ABL_NAMES[k]));
-  return { parts: parts.join(" · ") || "all parts on", cond: `subject ${c.subject}, ${chxEffort(c.effort) || "rest"}${chxEffort(c.effort) ? " % effort" : ""}` };
+  const e = chxEffort(c.effort), P = Number.isFinite(+c.press) ? Math.round(+c.press) : 70;
+  return { parts: parts.join(" · ") || "all parts on", cond: `S${c.subject}, ${e ? e + " %" : "rest"} · ${ablPlaceWord(+c.placeU || 0)} · press ${P} %`, c: { ...c } };
 }
-const ablMake = (c, p) => ({ subject: c.subject, effort: c.effort, sync: p.sync, bandpass: p.bandpass, apg: p.apg, imcheck: p.imcheck, median: p.median, promRatio: p.promRatio, calibMode: chxCalib(p.calibMode), warm: 32 });
+const ablMake = (c, p) => ({ subject: c.subject, effort: c.effort, sync: p.sync, bandpass: p.bandpass, apg: p.apg, imcheck: p.imcheck, median: p.median, promRatio: p.promRatio, calibMode: chxCalib(p.calibMode), press: Number.isFinite(+c.press) ? +c.press : 70, warm: 32 });
+// The phone's place and press feed every try (owner's note, 2026-11-30: a drag or a press changed no window). They are
+// kept in steps (a tenth of the way to the clavicle, 5 % of the press) and taken once the reader has let go for 0.4 s;
+// then each try and each bar is run again there, one a frame (a 30 s measurement over three runs, chxMeasure; the
+// subject's protocol, chxRmse), with the same chain: the press scales the SCG's coupling (scene/use-sim.js,
+// seisCoupling, as on 'see'), the place changes its lobes (CHAIN.morphOf).
+const ablFeedOf = (st) => ({ placeU: Math.round(chxPlace(st.sim) * 10) / 10, press: Math.round((Number.isFinite(+st.ctl.press) ? +st.ctl.press : 70) / 5) * 5 });
+function ablState(c, feed) {
+  const m = ablMake(c, c), t0 = (CHAIN.defaults(PHYS.spec).tissue ?? 1), k = typeof seisCoupling === "function" ? seisCoupling(feed.press) : 1;
+  return { subject: +m.subject, effort: chxEffort(m.effort), sync: !!m.sync, bandpass: !!m.bandpass, apg: !!m.apg, imcheck: !!m.imcheck, median: !!m.median, promRatio: +m.promRatio, calibMode: m.calibMode, placeU: feed.placeU, tissue: Math.round(t0 * k * 100) / 100 };
+}
+const ablErr = (m) => (m && Number.isFinite(m.pttErr) ? Math.max(0.1, m.pttErr) : 999);
 function ablNow(st) {
-  const y = chxPttErr(st.sim), f = chxPttErr(st.full);
-  if (y == null && f == null) return null;
-  return { y: y == null ? 999 : Math.max(0.1, y), f: f == null ? 999 : Math.max(0.1, f) };
+  if (!st.sim) return null;
+  const feed = st.feed || ablFeedOf(st), y = chxMeasure(ablState(st.ctl, feed)), f = chxMeasure(ablState({ ...st.ctl, ...ABL_FULL }, feed));
+  if (!y && !f) return null;
+  return { y: ablErr(y), f: ablErr(f) };
+}
+function ablRefeed(st, dt) {
+  if (!st.sim || st.drag) return;
+  const f = ablFeedOf(st), k = `${f.placeU}|${f.press}`;
+  if (k === st.feedKey) { st.pend = null; return; }
+  if (!st.pend || st.pend.k !== k) { st.pend = { k, t: 0 }; if (st.feedKey != null) return; }
+  st.pend.t += dt || 0;
+  if (st.feedKey != null && st.pend.t < 0.4) return;
+  st.feedKey = k; st.feed = f; st.pend = null; st.ctl.placeU = f.placeU;
+  for (const t of st.tries || []) t.stale = true;
+  for (const s of Object.values(st.seen || {})) s.stale = true;
+}
+// one stale try or bar a frame, so the page never stops for long
+function ablWork(st) {
+  if (!st.feed) return;
+  const t = (st.tries || []).find((x) => x.stale && x.c);
+  if (t) {
+    const c = { ...t.c, placeU: st.feed.placeU, press: st.feed.press };
+    Object.assign(t, ablLabel(c), { y: ablErr(chxMeasure(ablState(c, st.feed))), f: ablErr(chxMeasure(ablState({ ...c, ...ABL_FULL }, st.feed))), stale: false });
+    return;
+  }
+  const s = Object.values(st.seen || {}).find((x) => x.stale && x.c);
+  if (s) { s.v = chxRmse(ablState(s.c, st.feed)); s.stale = false; }
+}
+// the press grip (scene/use-sim.js): both runs hear it at once, as on 'see'; the tries are run again when it rests
+function ablPressHandle() {
+  if (typeof seisPressHandle !== "function") return null;
+  const H = seisPressHandle();
+  H.set = (st, v) => {
+    st.ctl.press = +v;
+    for (const s of [st.sim, st.full]) if (s && s.state) { s.press = +v; s.state.tissue = (s.tissue0 ?? s.state.tissue) * seisCoupling(+v); }
+    if (typeof lightBy === "function") lightBy(st.id, "press");
+  };
+  return H;
 }
 if (typeof defineAblation === "function") defineAblation("exp-ablation", {
   rest: typeof seisRest === "function" ? seisRest(0) : [0, 0, 0],
   auto: () => [0, 0, 0], // the phone held still where it is put (the paper's measurement: 30 s, held)
-  ctl: { subject: 3, effort: 0, auto: false },
+  ctl: { subject: 3, effort: 0, auto: false, press: 70 },
   full: ABL_FULL, make: ablMake, label: ablLabel, isFull: ablIsFull, now: ablNow, again: 2,
   before: (st, name) => { if (name === "subject" || name === "effort") { st.seen = {}; st.saw = ""; } },
 });
 PAGES["exp-ablation"] = {
-  lights: { main: "tries", by: { preset: ["tries", "yours", "rmse"], sync: ["tries", "yours", "rmse"], bandpass: ["tries", "yours", "rmse"], apg: ["tries", "yours", "rmse"], imcheck: ["tries", "yours", "rmse"], median: ["tries", "yours", "rmse"], promRatio: ["tries", "yours", "rmse"], calibMode: ["parts", "rmse", "rmseFull"], subject: ["tries", "yours", "rmse", "rmseFull"], effort: ["tries", "yours"], drag: ["tries", "yours", "beat", "rmse"] } },
+  lights: { main: "tries", by: { preset: ["tries", "yours", "rmse"], sync: ["tries", "yours", "rmse"], bandpass: ["tries", "yours", "rmse"], apg: ["tries", "yours", "rmse"], imcheck: ["tries", "yours", "rmse"], median: ["tries", "yours", "rmse"], promRatio: ["tries", "yours", "rmse"], calibMode: ["parts", "rmse", "rmseFull"], subject: ["tries", "yours", "rmse", "rmseFull"], effort: ["tries", "yours"], drag: ["tries", "yours", "beat", "rmse"], press: ["tries", "yours", "rmse"] } },
   drag: "plane",
-  update(S, { dt }) { const st = SIMS["exp-ablation"]; ablationFrame(st, dt); chxScene(S, st); },
+  // the press: the phone pressed in on the chest (the scene's grip), as on 'see' and exp-general
+  handles: [ablPressHandle()].filter(Boolean),
+  update(S, { dt }) { const st = SIMS["exp-ablation"]; ablationFrame(st, dt); ablRefeed(st, dt); ablWork(st); chxScene(S, st); },
   status() { const st = SIMS["exp-ablation"]; return ablIsFull(st.ctl) ? "Live · every part on" : `Live · ${ablLabel(st.ctl).parts}`; },
   ro() {
     const st = SIMS["exp-ablation"]; if (!st.sim || !st.full) return {};
-    const c = st.ctl, y = chxPttErr(st.sim), f = chxPttErr(st.full), key = ablKey(c);
-    const rY = chxRmse(chxStateOf(st.sim)), rF = chxRmse({ ...chxStateOf(st.sim), ...ABL_FULL, calibMode: "person" });
+    const c = st.ctl, feed = st.feed || ablFeedOf(st), now = ablNow(st) || {}, key = ablKey(c);
+    const y = now.y != null && now.y < 999 ? now.y : null, f = now.f != null && now.f < 999 ? now.f : null;
+    const cF = { ...c, ...ABL_FULL }, rY = chxRmse(ablState(c, feed)), rF = chxRmse(ablState(cF, feed));
     const seen = (st.seen ||= {});
-    if (Number.isFinite(rF)) seen.all = { v: rF };
-    if (key !== "all" && Number.isFinite(rY)) seen[key] = { v: rY, label: ablLabel(c).parts };
+    if (Number.isFinite(rF)) seen.all = { v: rF, c: cF };
+    if (key !== "all" && Number.isFinite(rY)) seen[key] = { v: rY, label: ablLabel(c).parts, c: { ...c } };
     if (key !== "all" && y != null && f != null) {
       const P = ablLabel(c).parts, Pc = P[0].toUpperCase() + P.slice(1);
       const worse = Number.isFinite(rY) && Number.isFinite(rF) ? rY / Math.max(0.1, rF) : NaN;
@@ -10356,7 +10420,7 @@ PAGES["exp-ablation"] = {
     return {
       // where the phone is: MA's depth against IM's there (CHAIN.morphOf; the IM/MA check's reason); short, so the
       // readout keeps one line and the column ends above the status line (feedback note 8)
-      beat: (() => { const a = CHAIN.morphOf(chxPlace(st.sim), 1).amp; return `MA ${Math.round((100 * a.ma) / a.im)} % of IM`; })(),
+      beat: (() => { const a = CHAIN.morphOf(feed.placeU, 1).amp; return `MA ${Math.round((100 * a.ma) / a.im)} % of IM`; })(),
       yours: y == null ? "finding beats" : `${chxNum(y)} ms`, full: f == null ? "finding beats" : `${chxNum(f)} ms`,
       rmse: Number.isFinite(rY) ? `${chxNum(rY, 1)} mmHg` : "–", rmseFull: Number.isFinite(rF) ? `${chxNum(rF, 1)} mmHg` : "–",
       _bad: y != null && f != null && y > 2 * f + 5, saw: st.saw || "", sawQ: st.sawQ || "",
@@ -10376,7 +10440,7 @@ PAGES["exp-ablation"] = {
         const s = st.seen[k]; return { v: s && Number.isFinite(s.v) ? Math.min(s.v, 60) : 0, fill: s ? (k === "all" ? "second" : "interf") : null, stroke: s ? null : "line-strong", label };
       }),
       lines: (st) => { const S = (typeof CHAIN !== "undefined" && CHAIN.SUBJECTS) || [], s = S.find((x) => x.id === +st.ctl.subject); return s ? [{ v: s.rmse, col: "ink", w: 2, dash: [6, 4] }] : []; },
-      legend: [["step off", "interf", 10], ["Table 1", "ink", 2, [6, 4]]],
+      legend: [["step off: our simulation", "interf", 10], ["paper: Table 1", "ink", 2, [6, 4]]],
     },
   },
 };
@@ -10704,14 +10768,18 @@ defineLayout("exp-array", {
     } catch (e) { out.err = e.message; console.warn(`exp-related: the beat (${m}): ${e.message}`); }
     return out;
   }
-  // ---- the protocol with each method: a subject a frame, all three methods in turn
+  // ---- the protocol with each method: a subject a frame, all three methods in turn, with the phone where the reader
+  // put it (a tenth of the way to the clavicle a step; owner's note, 2026-11-30: a drag changed no R). Each place's
+  // study is kept, so a place seen before shows at once.
+  const placeKey = () => placeU().toFixed(1);
+  const studyOf = (m) => (M.study[`${m}|${placeKey()}`] ||= { subs: {}, queue: SUBS.slice(), err: null });
   function studyStep() {
     for (const m of METHODS) {
-      const S = (M.study[m] ||= { subs: {}, queue: SUBS.slice(), err: null });
+      const S = studyOf(m);
       if (!S.queue.length) continue;
       const k = S.queue.shift();
       try {
-        const out = chainOf("study-" + m).study(stateOf(m, { subject: k, placeU: DEF.placeU ?? 0 }), { subjects: [k] });
+        const out = chainOf("study-" + m).study(stateOf(m, { subject: k, placeU: +placeKey() }), { subjects: [k] });
         for (const s of (out && out.subjects) || []) if (!S.subs[s.id]) {
           const test = (s.pairs || []).filter((p) => (p.day ?? 2) > 1 && isFinite(p.dbpEst) && isFinite(p.dbpCuff));
           S.subs[s.id] = pearson(test.map((p) => p.dbpEst), test.map((p) => p.dbpCuff));
@@ -10721,7 +10789,7 @@ defineLayout("exp-array", {
       return; // one subject a frame
     }
   }
-  const rOf = (m) => { const S = M.study[m]; return S && !S.queue.length && SUBS.every((j) => j in S.subs) ? mean(SUBS.map((j) => S.subs[j])) : null; };
+  const rOf = (m) => { const S = M.study[`${m}|${placeKey()}`]; return S && !S.queue.length && SUBS.every((j) => j in S.subs) ? mean(SUBS.map((j) => S.subs[j])) : null; };
 
   // ---- the beat window: ECG, SCG, heart sound and PPG on one time axis, the method's interval lit (Fig. 2)
   function drawMethods(g, ctx, w, h) {
@@ -14282,7 +14350,7 @@ const FB_H2C = "https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2can
 const PAGE_THUMBS = {"about":"thumbs/about.jpg","all":"thumbs/all.jpg","c1":"thumbs/c1.jpg","c2":"thumbs/c2.jpg","c3":"thumbs/c3.jpg","c4":"thumbs/c4.jpg","demo":"thumbs/demo.jpg","exp-ablation":"thumbs/exp-ablation.jpg","exp-array":"thumbs/exp-array.jpg","exp-general":"thumbs/exp-general.jpg","exp-kg":"thumbs/exp-kg.jpg","exp-kg2":"thumbs/exp-kg2.jpg","exp-physics":"thumbs/exp-physics.jpg","exp-related":"thumbs/exp-related.jpg","exp-world":"thumbs/exp-world.jpg","explore":"thumbs/explore.jpg","gap":"thumbs/gap.jpg","how":"thumbs/how.jpg","idea":"thumbs/idea.jpg","inuse":"thumbs/inuse.jpg","level-1":"thumbs/level-1.jpg","motivation":"thumbs/motivation.jpg","open":"thumbs/open.jpg","s1":"thumbs/s1.jpg","s2":"thumbs/s2.jpg","s3":"thumbs/s3.jpg","s4":"thumbs/s4.jpg","see":"thumbs/see.jpg","sense2sim":"thumbs/sense2sim.jpg","sim-real":"thumbs/sim-real.jpg","start-2":"thumbs/start-2.jpg","start":"thumbs/start.jpg","terms":"thumbs/terms.jpg","title":"thumbs/title.jpg","use":"thumbs/use.jpg","who":"thumbs/who.jpg"};
 // what each answer says it came from: the simulation (its repository's name, Sense2Sim-<paper>), the kit's version and
 // the kind of reader (as picked on the first page, or the default kind marked "not picked"); tools/site.mjs fills S2S_SITE
-const S2S_SITE = {"name":"Sense2Sim-Seismo","kit":"6.0.0-alpha.88","title":"Seismo: Blood Pressure Monitoring using Built-in Smartphone Accelerometer and Camera","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-Seismo/","build":"20261129T022505","opening":true};
+const S2S_SITE = {"name":"Sense2Sim-Seismo","kit":"6.0.0-alpha.89","title":"Seismo: Blood Pressure Monitoring using Built-in Smartphone Accelerometer and Camera","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-Seismo/","build":"20261130T215644","opening":true};
 const s2sSite = () => S2S_SITE.name || (location.pathname.match(/\/(Sense2Sim-[^/]+)\//) || [])[1] || document.title;
 // (with the page's build: a note names the very version it was written on, so a step moved since can be found; the owner, 2026-11-28)
 const s2sKit = () => [S2S_SITE.kit, S2S_SITE.build].filter(Boolean).join(" · ");
@@ -15069,7 +15137,7 @@ pre.fbpre { background: rgba(128,128,128,.08); border-radius: 8px; padding: 10px
 // team” posts the signed whole (kind “certificate”) (FEEDBACK_URL, js/feedback.js; tools/feedback/Code.gs, the sheet's
 // tab “scores”). A site given the authors' scores (tools/site.mjs --scores) shows
 // the medal to every reader, small in the bar, the certificate on a click: AUTHOR_CERT.
-const AUTHOR_CERT = null;
+const AUTHOR_CERT = {"who":"Junyi Zhu","date":"November 29, 2026","scores":{"inuse":{"a":5,"q":5},"motivation":{"a":5,"q":5},"gap":{"a":5,"q":4},"terms":{"a":5,"q":5},"idea":{"a":5,"q":5},"see":{"a":3,"q":5},"demo":{"a":5,"q":5},"c1":{"a":5,"q":5},"s1":{"a":5,"q":5},"c2":{"a":5,"q":4},"s2":{"a":5,"q":5},"c3":{"a":5,"q":5},"s3":{"a":5,"q":5},"c4":{"a":5,"q":5},"s4":{"a":4,"q":5},"use":{"a":4,"q":4},"exp-kg":{"a":4,"q":5},"exp-world":{"a":4,"q":4},"exp-kg2":{"a":5,"q":5},"sim-real":{"a":5,"q":5},"exp-ablation":{"a":3,"q":4},"exp-related":{"a":4,"q":5},"exp-general":{"a":4,"q":4},"exp-physics":{"a":4,"q":4},"exp-array":{"a":5,"q":5}}};
 // out of the study, every reader sees every place of the authors' scores, N/A where they gave none yet (the owner,
 // 2026-11-22: “非study模式把打分所有相关的都放上去，没分就先写NA，但是都要显示，包括simulation里面”)
 // (in the study too, where the authors have scored: the owner, 2026-11-29: “在正式版上记得加上分数。use study版本也要加”)
