@@ -1232,9 +1232,10 @@ body.nobar #dots { opacity: 0; pointer-events: none; }
 #preader .prh button { flex: none; height: 40px; min-width: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink); font: 600 16px/1 var(--font); cursor: pointer; }
 #preader .prh button:is(:hover, :focus-visible) { border-color: var(--accent); outline: none; }
 #preader .prx { font-size: 24px; padding: 0; }
-#preader .prb { --pw: 880px; flex: 1; min-height: 0; position: relative; overflow: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; background: color-mix(in srgb, var(--ink) 9%, var(--bg)); outline: none; overscroll-behavior: contain; }
-#preader .pp { position: relative; flex: none; width: var(--pw); margin: 0 auto; background: #fff; box-shadow: 0 2px 10px rgb(0 0 0 / 22%); }
+#preader .prb { --paper-zoom: 1; flex: 1; min-height: 0; position: relative; overflow: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; background: color-mix(in srgb, var(--ink) 9%, var(--bg)); outline: none; overscroll-behavior: contain; }
+#preader .pp { position: relative; flex: none; width: 880px; zoom: var(--paper-zoom); margin: 0 auto; background: #fff; box-shadow: 0 2px 10px rgb(0 0 0 / 22%); }
 #preader .pp img { display: block; width: 100%; height: 100%; }
+#preader .pp canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #preader .phl { position: absolute; border-radius: 3px; background: rgb(255 203 5 / 42%); box-shadow: 0 0 0 3px rgb(255 203 5 / 42%); mix-blend-mode: multiply; pointer-events: none; animation: phl 1.6s ease-out 1; }
 @keyframes phl { 0%, 30% { background: rgb(255 170 0 / 85%); box-shadow: 0 0 0 7px rgb(255 170 0 / 60%); } }
 /* a sentence the paper's pages hold: a click opens the paper at it */
@@ -1250,7 +1251,8 @@ body.nobar #dots { opacity: 0; pointer-events: none; }
 .unipaper .pg[hidden] { display: none; }
 .unipaper.real { padding: 0; background: #fff; }
 .unipaper.real > :not(.pg) { display: none; }
-@media (prefers-reduced-motion: reduce) { #pchip canvas, #pchip span, .pq.inpaper { transition: none; } #pchip.land::after, #preader .phl { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #pchip canvas, #pchip span, .pq.inpaper { transition: none; } #pchip.land::after, #preader .pp canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#preader .phl { animation: none; } }
 
 /* ---------- a first visit's guide (js/tour.js): a card with two or three steps, a ring round what each speaks of ---------- */
 #tour { position: absolute; left: 630px; top: 860px; z-index: 62; width: 660px; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; gap: 12px 20px; align-items: center; padding: 18px 20px 18px 24px; border-radius: 16px; border: 1.5px solid var(--accent); background: var(--panel); box-shadow: 0 18px 50px rgb(0 0 0 / 35%); animation: tourin .3s cubic-bezier(.22, 1, .36, 1); }
@@ -2534,7 +2536,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
 <button type="button" id="pchip" aria-label="Open the paper" hidden><canvas aria-hidden="true"></canvas><span>Open the paper</span></button>
 <div id="pveil" hidden></div>
 <div id="preader" role="dialog" aria-label="The paper" hidden>
-  <div class="prh"><b class="prt"></b><span class="prs"></span><button type="button" class="prz" aria-pressed="false">Zoom in</button><button type="button" class="prx" aria-label="Close">&times;</button></div>
+  <div class="prh"><b class="prt"></b><span class="prs"></span><button type="button" class="prz" aria-pressed="false">Zoom in</button><button type="button" class="pr3" aria-label="3× zoom" aria-pressed="false">3×</button><button type="button" class="prx" aria-label="Close">&times;</button></div>
   <div class="prb" tabindex="0"></div>
 </div>
 <!-- a first visit's guide (js/tour.js), and the button that shows it again on a page that offers it -->
@@ -7125,7 +7127,7 @@ const PAPER_MEDIA = {
 };
 // The paper's pages and where each of the page's sentences stands in them (tools/paper.mjs; do not edit; the
 // paper's own material: never in git). Read by template/js/paper.js.
-const PAPER_PAGES = {"n":9,"w":612,"h":792,"sizes":[[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792]],"quotes":{"a smartphonebased bp monitoring application called seismo":{"p":0,"r":[[0.3524,0.3471,0.1329,0.0112],[0.0881,0.3609,0.2763,0.0112]]},"patients typically only perform arm cuffbased measurements once a day":{"p":0,"r":[[0.6056,0.5739,0.3163,0.0112],[0.5247,0.5877,0.1704,0.0112]]},"cannot capture the fluctuations in bp":{"p":0,"r":[[0.7581,0.5877,0.1665,0.0112],[0.5247,0.6016,0.0821,0.0112]]},"pep is variable up to tens of milliseconds":{"p":1,"r":[[0.8765,0.201,0.0454,0.0112],[0.5247,0.2149,0.3972,0.0112],[0.5247,0.2287,0.138,0.0112]]},"pcg captures the closing of the valves sound not the opening":{"p":2,"r":[[0.4226,0.6368,0.0655,0.0112],[0.0881,0.6507,0.3537,0.0112]]},"they use custom hardware with ultra lownoise accelerometers":{"p":1,"r":[[0.114,0.4149,0.3741,0.0112],[0.0881,0.4287,0.0314,0.0112]]},"other work has mainly focused on using the sound created by the heart":{"p":1,"r":[[0.1428,0.3042,0.3425,0.0112],[0.0881,0.318,0.1327,0.0112]]},"there is currently a gap in using builtin smartphone sensors to accurately capture ptt":{"p":2,"r":[[0.4468,0.6507,0.0385,0.0112],[0.0881,0.6645,0.3999,0.0112],[0.0881,0.6784,0.1231,0.0112]]},"the time taken by the heart s pulse to propagate between two arterial sites":{"p":0,"r":[[0.784,0.8104,0.1379,0.0112],[0.5247,0.8242,0.3405,0.0112]]},"the scg is captured using the phone s accelerometer pressed against the chest":{"p":1,"r":[[0.425,0.0966,0.0603,0.0112],[0.0881,0.1105,0.3972,0.0112],[0.0881,0.1243,0.0569,0.0112]]},"the camera which then captures the photoplethysmogram ppg at the finger":{"p":1,"r":[[0.2549,0.1381,0.2304,0.0112],[0.0881,0.152,0.2696,0.0112]]},"the blood is ejected from the heart as the aortic valve opens":{"p":0,"r":[[0.6704,0.8519,0.2514,0.0112],[0.5247,0.8657,0.1465,0.0112]]},"accelerometer to measure the vibration caused by the heart valve movements":{"p":0,"r":[[0.234,0.4024,0.2513,0.0112],[0.0881,0.4163,0.2502,0.0112]]},"camera to measure the pulse at the fingertip":{"p":0,"r":[[0.0881,0.4301,0.2881,0.0112]]},"pulse transit time ptt which is inversely related to bp":{"p":0,"r":[[0.6097,0.8104,0.3121,0.0112],[0.5247,0.8242,0.3972,0.0112],[0.5247,0.8381,0.1692,0.0112]]},"an individualized calibration of ptt to bp is generated":{"p":3,"r":[[0.7601,0.6565,0.1617,0.009],[0.5247,0.6679,0.1508,0.009]]},"the time difference is calculated for each ao and apg peak pair":{"p":3,"r":[[0.7866,0.2627,0.1352,0.0112],[0.5247,0.2765,0.2863,0.0112]]},"pttbased techniques can measure beattobeat bp":{"p":1,"r":[[0.3403,0.2073,0.145,0.0112],[0.0881,0.2212,0.1942,0.0112]]},"the android sdk does not guarantee perfect synchronization between different sensor subsystems":{"p":2,"r":[[0.5242,0.3763,0.4004,0.0112],[0.5247,0.3902,0.2775,0.0112]]},"hence we need to synchronize the data collected from the camera and the accelerometer subsystems":{"p":2,"r":[[0.8065,0.3902,0.1153,0.0112],[0.5247,0.404,0.3999,0.0112],[0.5247,0.4178,0.1638,0.0112]]},"for each heartbeat we need to find the foot of the ppg waveform which denotes the end of diastole":{"p":2,"r":[[0.6372,0.8796,0.2846,0.0112],[0.5247,0.8934,0.3629,0.0112]]},"the phone s back camera operates at a standard frame rate of 30 fps":{"p":2,"r":[[0.8395,0.2702,0.0823,0.0112],[0.5247,0.2841,0.363,0.0112]]},"the relative amplitude of each movement changes depending on the person and position":{"p":3,"r":[[0.44,0.2289,0.0475,0.009],[0.0881,0.2402,0.3972,0.009],[0.0881,0.2515,0.0441,0.009]]},"those recorded closer to the sternum the ma point can have a similar prominence as the im point":{"p":3,"r":[[0.5247,0.0966,0.3972,0.0112],[0.5247,0.1105,0.2348,0.0112]]},"ptt can only estimate relative changes in blood pressure":{"p":1,"r":[[0.7214,0.6305,0.2005,0.0112],[0.5247,0.6443,0.177,0.0112]]},"the relationship between ptt and bp is dependent on the physiological properties of an individual":{"p":1,"r":[[0.5247,0.672,0.3972,0.0112],[0.5247,0.6858,0.2709,0.0112]]},"the phone s speaker plays a series of three beeps":{"p":2,"r":[[0.8491,0.4317,0.0728,0.0112],[0.5247,0.4455,0.2287,0.0112]]},"the timing delay is then used to shift the accelerometer signal":{"p":2,"r":[[0.7163,0.5285,0.2055,0.0112],[0.5247,0.5424,0.193,0.0112]]},"a series of three beeps is played through the phone s speaker to synchronize the camera and accelerometer subsystems":{"p":2,"r":[[0.5802,0.7096,0.3419,0.009],[0.5247,0.7209,0.3196,0.009]]},"we found this timing to be about 170 15ms":{"p":2,"r":[[0.8288,0.5562,0.0931,0.0112],[0.5247,0.5701,0.1994,0.0112]]},"we use the second derivative of the ppg signal called acceleration photoplethysmogram apg":{"p":3,"r":[[0.0875,0.3525,0.4005,0.0112],[0.0881,0.3663,0.2215,0.0112]]},"the peak of the apg accentuates when the pulse shows up at the finger":{"p":3,"r":[[0.2995,0.3802,0.1885,0.0112],[0.0881,0.394,0.2743,0.0112]]},"the heart rate is then used to predetermine the minimum spacing between successive pulses":{"p":3,"r":[[0.3154,0.311,0.1699,0.0112],[0.0881,0.3248,0.3972,0.0112],[0.0881,0.3387,0.0453,0.0112]]},"the maximal point of acceleration of the ppg apg is compared with the ao point of the scg":{"p":3,"r":[[0.8706,0.6339,0.0534,0.009],[0.5247,0.6452,0.3972,0.009],[0.5247,0.6565,0.0999,0.009]]},"a bandpass filter from 0 8 20hz is applied":{"p":3,"r":[[0.4129,0.6645,0.0724,0.0112],[0.0881,0.6783,0.1943,0.0112]]},"if the ratio of their prominence is above 90 the algorithm chooses the peak ahead of the most prominent peak as the actual im":{"p":3,"r":[[0.6233,0.1935,0.3006,0.0112],[0.5247,0.2073,0.3972,0.0112],[0.5247,0.2212,0.3976,0.0112],[0.5247,0.235,0.1117,0.0112]]},"the scg is produced by the consecutive mechanical movements during a heartbeat mc im ao then ma":{"p":3,"r":[[0.1481,0.2176,0.3394,0.009],[0.0881,0.2289,0.2915,0.009]]},"an individualized calibration for each user needs to be created":{"p":3,"r":[[0.8074,0.7272,0.1144,0.0112],[0.5247,0.741,0.2826,0.0112]]},"we use the data from the first day for calibration between ptt and bp":{"p":3,"r":[[0.5241,0.7549,0.3983,0.0112],[0.5247,0.7687,0.253,0.0112]]},"participants are asked to ride a stationary bike five times":{"p":4,"r":[[0.0881,0.32,0.3742,0.0112]]},"to convert ptt to bp an individualized calibration of ptt to bp is generated based on reference recording with a blood pressure cuff":{"p":3,"r":[[0.6288,0.6565,0.2931,0.009],[0.5247,0.6679,0.3972,0.009],[0.5247,0.6792,0.0753,0.009]]},"figure 5 shows the scg waveform captured by the accelerometer after bandpass filtering":{"p":3,"r":[[0.442,0.4846,0.0434,0.0112],[0.0881,0.4984,0.3975,0.0112],[0.0881,0.5123,0.1609,0.0112]]},"for certain scg morphologies in particular those recorded closer to the sternum the ma point can have a similar prominence as the im point":{"p":3,"r":[[0.6373,0.0828,0.2848,0.0112],[0.5247,0.0966,0.3972,0.0112],[0.5247,0.1105,0.2348,0.0112]]},"the time difference is calculated for each ao and apg peak pair with the median taken as the ptt":{"p":3,"r":[[0.7866,0.2627,0.1352,0.0112],[0.5247,0.2765,0.3972,0.0112],[0.5247,0.2903,0.1126,0.0112]]},"to calculate blood pressure from the ptt an individualized calibration for each user needs to be created":{"p":3,"r":[[0.5242,0.7272,0.3977,0.0112],[0.5247,0.741,0.2826,0.0112]]},"as scg is of similar frequency to his hand tremor most ao peaks are masked":{"p":4,"r":[[0.4715,0.789,0.0138,0.0112],[0.0881,0.8028,0.3972,0.0112],[0.0881,0.8167,0.0786,0.0112]]},"we suspect this is due to low acceleration caused by dampening by fat and muscle tissues":{"p":4,"r":[[0.3852,0.8305,0.1001,0.0112],[0.0881,0.8443,0.3972,0.0112],[0.0881,0.8582,0.0977,0.0112]]},"each seismo measurement takes 30 seconds":{"p":4,"r":[[0.1622,0.5766,0.2927,0.0112]]},"the noise floor of the sensor is relatively high compared to that of a low noise accelerometer":{"p":6,"r":[[0.2116,0.2979,0.2742,0.0112],[0.0881,0.3117,0.3419,0.0112]]},"it is not designed for measuring rapidly changing blood pressure":{"p":5,"r":[[0.4589,0.672,0.0264,0.0112],[0.0881,0.6858,0.4,0.0112]]},"participants biked at multiple intensities to raise their blood pressure":{"p":1,"r":[[0.408,0.4778,0.0773,0.0112],[0.0881,0.4916,0.3975,0.0112],[0.0881,0.5054,0.0985,0.0112]]},"the average pearson correlation coefficient across all participants is 0 55 and the average rmse is 5 2 mmhg across participants":{"p":5,"r":[[0.2084,0.152,0.277,0.0112],[0.0881,0.1658,0.3972,0.0112],[0.0881,0.1796,0.1818,0.0112]]},"we find the pearson correlation coefficient 0 81 with an rmse 6 7mmhg":{"p":5,"r":[[0.2827,0.2564,0.2027,0.0112],[0.0881,0.2702,0.3007,0.0112]]},"67 of absolute errors fall under 5 mmhg 87 fall under 10 mmhg and 94 fall under 15 mmhg":{"p":5,"r":[[0.1285,0.2841,0.3568,0.0112],[0.0881,0.2979,0.3223,0.0112]]},"the participant with the lowest correlation subject 4 has sessions where his her reference blood pressure remain unchanged even after intense biking":{"p":5,"r":[[0.2875,0.8242,0.1978,0.0112],[0.0881,0.8381,0.3972,0.0112],[0.0881,0.8519,0.4,0.0112]]},"our average correlation between ptt and dbp is comparatively high at 0 55":{"p":5,"r":[[0.6073,0.623,0.3146,0.0112],[0.5247,0.6368,0.1704,0.0112]]},"systems using a combination of ecg and ppg to measure ptt are actually measuring pulse arrival time pat pep ptt to estimate bp by wrongly assuming pep to be constant":{"p":1,"r":[[0.6423,0.1457,0.2795,0.0112],[0.5247,0.1595,0.3972,0.0112],[0.5242,0.1734,0.3977,0.0112],[0.5247,0.1872,0.1334,0.0112]]},"pcg does not provide the correct time to determine ptt as pcg captures the closing of the valves sound not the opening":{"p":2,"r":[[0.4184,0.623,0.0669,0.0112],[0.0881,0.6368,0.3999,0.0112],[0.0881,0.6507,0.3537,0.0112]]}}};
+const PAPER_PAGES = {"pdf":"paper/paper.pdf","n":9,"w":612,"h":792,"sizes":[[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792]],"quotes":{"a smartphonebased bp monitoring application called seismo":{"p":0,"r":[[0.3524,0.3471,0.1329,0.0112],[0.0881,0.3609,0.2763,0.0112]]},"patients typically only perform arm cuffbased measurements once a day":{"p":0,"r":[[0.6056,0.5739,0.3163,0.0112],[0.5247,0.5877,0.1704,0.0112]]},"cannot capture the fluctuations in bp":{"p":0,"r":[[0.7581,0.5877,0.1665,0.0112],[0.5247,0.6016,0.0821,0.0112]]},"pep is variable up to tens of milliseconds":{"p":1,"r":[[0.8765,0.201,0.0454,0.0112],[0.5247,0.2149,0.3972,0.0112],[0.5247,0.2287,0.138,0.0112]]},"pcg captures the closing of the valves sound not the opening":{"p":2,"r":[[0.4226,0.6368,0.0655,0.0112],[0.0881,0.6507,0.3537,0.0112]]},"they use custom hardware with ultra lownoise accelerometers":{"p":1,"r":[[0.114,0.4149,0.3741,0.0112],[0.0881,0.4287,0.0314,0.0112]]},"other work has mainly focused on using the sound created by the heart":{"p":1,"r":[[0.1428,0.3042,0.3425,0.0112],[0.0881,0.318,0.1327,0.0112]]},"there is currently a gap in using builtin smartphone sensors to accurately capture ptt":{"p":2,"r":[[0.4468,0.6507,0.0385,0.0112],[0.0881,0.6645,0.3999,0.0112],[0.0881,0.6784,0.1231,0.0112]]},"the time taken by the heart s pulse to propagate between two arterial sites":{"p":0,"r":[[0.784,0.8104,0.1379,0.0112],[0.5247,0.8242,0.3405,0.0112]]},"the scg is captured using the phone s accelerometer pressed against the chest":{"p":1,"r":[[0.425,0.0966,0.0603,0.0112],[0.0881,0.1105,0.3972,0.0112],[0.0881,0.1243,0.0569,0.0112]]},"the camera which then captures the photoplethysmogram ppg at the finger":{"p":1,"r":[[0.2549,0.1381,0.2304,0.0112],[0.0881,0.152,0.2696,0.0112]]},"the blood is ejected from the heart as the aortic valve opens":{"p":0,"r":[[0.6704,0.8519,0.2514,0.0112],[0.5247,0.8657,0.1465,0.0112]]},"accelerometer to measure the vibration caused by the heart valve movements":{"p":0,"r":[[0.234,0.4024,0.2513,0.0112],[0.0881,0.4163,0.2502,0.0112]]},"camera to measure the pulse at the fingertip":{"p":0,"r":[[0.0881,0.4301,0.2881,0.0112]]},"pulse transit time ptt which is inversely related to bp":{"p":0,"r":[[0.6097,0.8104,0.3121,0.0112],[0.5247,0.8242,0.3972,0.0112],[0.5247,0.8381,0.1692,0.0112]]},"an individualized calibration of ptt to bp is generated":{"p":3,"r":[[0.7601,0.6565,0.1617,0.009],[0.5247,0.6679,0.1508,0.009]]},"the time difference is calculated for each ao and apg peak pair":{"p":3,"r":[[0.7866,0.2627,0.1352,0.0112],[0.5247,0.2765,0.2863,0.0112]]},"pttbased techniques can measure beattobeat bp":{"p":1,"r":[[0.3403,0.2073,0.145,0.0112],[0.0881,0.2212,0.1942,0.0112]]},"the android sdk does not guarantee perfect synchronization between different sensor subsystems":{"p":2,"r":[[0.5242,0.3763,0.4004,0.0112],[0.5247,0.3902,0.2775,0.0112]]},"hence we need to synchronize the data collected from the camera and the accelerometer subsystems":{"p":2,"r":[[0.8065,0.3902,0.1153,0.0112],[0.5247,0.404,0.3999,0.0112],[0.5247,0.4178,0.1638,0.0112]]},"for each heartbeat we need to find the foot of the ppg waveform which denotes the end of diastole":{"p":2,"r":[[0.6372,0.8796,0.2846,0.0112],[0.5247,0.8934,0.3629,0.0112]]},"the phone s back camera operates at a standard frame rate of 30 fps":{"p":2,"r":[[0.8395,0.2702,0.0823,0.0112],[0.5247,0.2841,0.363,0.0112]]},"the relative amplitude of each movement changes depending on the person and position":{"p":3,"r":[[0.44,0.2289,0.0475,0.009],[0.0881,0.2402,0.3972,0.009],[0.0881,0.2515,0.0441,0.009]]},"those recorded closer to the sternum the ma point can have a similar prominence as the im point":{"p":3,"r":[[0.5247,0.0966,0.3972,0.0112],[0.5247,0.1105,0.2348,0.0112]]},"ptt can only estimate relative changes in blood pressure":{"p":1,"r":[[0.7214,0.6305,0.2005,0.0112],[0.5247,0.6443,0.177,0.0112]]},"the relationship between ptt and bp is dependent on the physiological properties of an individual":{"p":1,"r":[[0.5247,0.672,0.3972,0.0112],[0.5247,0.6858,0.2709,0.0112]]},"the phone s speaker plays a series of three beeps":{"p":2,"r":[[0.8491,0.4317,0.0728,0.0112],[0.5247,0.4455,0.2287,0.0112]]},"the timing delay is then used to shift the accelerometer signal":{"p":2,"r":[[0.7163,0.5285,0.2055,0.0112],[0.5247,0.5424,0.193,0.0112]]},"a series of three beeps is played through the phone s speaker to synchronize the camera and accelerometer subsystems":{"p":2,"r":[[0.5802,0.7096,0.3419,0.009],[0.5247,0.7209,0.3196,0.009]]},"we found this timing to be about 170 15ms":{"p":2,"r":[[0.8288,0.5562,0.0931,0.0112],[0.5247,0.5701,0.1994,0.0112]]},"we use the second derivative of the ppg signal called acceleration photoplethysmogram apg":{"p":3,"r":[[0.0875,0.3525,0.4005,0.0112],[0.0881,0.3663,0.2215,0.0112]]},"the peak of the apg accentuates when the pulse shows up at the finger":{"p":3,"r":[[0.2995,0.3802,0.1885,0.0112],[0.0881,0.394,0.2743,0.0112]]},"the heart rate is then used to predetermine the minimum spacing between successive pulses":{"p":3,"r":[[0.3154,0.311,0.1699,0.0112],[0.0881,0.3248,0.3972,0.0112],[0.0881,0.3387,0.0453,0.0112]]},"the maximal point of acceleration of the ppg apg is compared with the ao point of the scg":{"p":3,"r":[[0.8706,0.6339,0.0534,0.009],[0.5247,0.6452,0.3972,0.009],[0.5247,0.6565,0.0999,0.009]]},"a bandpass filter from 0 8 20hz is applied":{"p":3,"r":[[0.4129,0.6645,0.0724,0.0112],[0.0881,0.6783,0.1943,0.0112]]},"if the ratio of their prominence is above 90 the algorithm chooses the peak ahead of the most prominent peak as the actual im":{"p":3,"r":[[0.6233,0.1935,0.3006,0.0112],[0.5247,0.2073,0.3972,0.0112],[0.5247,0.2212,0.3976,0.0112],[0.5247,0.235,0.1117,0.0112]]},"the scg is produced by the consecutive mechanical movements during a heartbeat mc im ao then ma":{"p":3,"r":[[0.1481,0.2176,0.3394,0.009],[0.0881,0.2289,0.2915,0.009]]},"an individualized calibration for each user needs to be created":{"p":3,"r":[[0.8074,0.7272,0.1144,0.0112],[0.5247,0.741,0.2826,0.0112]]},"we use the data from the first day for calibration between ptt and bp":{"p":3,"r":[[0.5241,0.7549,0.3983,0.0112],[0.5247,0.7687,0.253,0.0112]]},"participants are asked to ride a stationary bike five times":{"p":4,"r":[[0.0881,0.32,0.3742,0.0112]]},"to convert ptt to bp an individualized calibration of ptt to bp is generated based on reference recording with a blood pressure cuff":{"p":3,"r":[[0.6288,0.6565,0.2931,0.009],[0.5247,0.6679,0.3972,0.009],[0.5247,0.6792,0.0753,0.009]]},"figure 5 shows the scg waveform captured by the accelerometer after bandpass filtering":{"p":3,"r":[[0.442,0.4846,0.0434,0.0112],[0.0881,0.4984,0.3975,0.0112],[0.0881,0.5123,0.1609,0.0112]]},"for certain scg morphologies in particular those recorded closer to the sternum the ma point can have a similar prominence as the im point":{"p":3,"r":[[0.6373,0.0828,0.2848,0.0112],[0.5247,0.0966,0.3972,0.0112],[0.5247,0.1105,0.2348,0.0112]]},"the time difference is calculated for each ao and apg peak pair with the median taken as the ptt":{"p":3,"r":[[0.7866,0.2627,0.1352,0.0112],[0.5247,0.2765,0.3972,0.0112],[0.5247,0.2903,0.1126,0.0112]]},"to calculate blood pressure from the ptt an individualized calibration for each user needs to be created":{"p":3,"r":[[0.5242,0.7272,0.3977,0.0112],[0.5247,0.741,0.2826,0.0112]]},"as scg is of similar frequency to his hand tremor most ao peaks are masked":{"p":4,"r":[[0.4715,0.789,0.0138,0.0112],[0.0881,0.8028,0.3972,0.0112],[0.0881,0.8167,0.0786,0.0112]]},"we suspect this is due to low acceleration caused by dampening by fat and muscle tissues":{"p":4,"r":[[0.3852,0.8305,0.1001,0.0112],[0.0881,0.8443,0.3972,0.0112],[0.0881,0.8582,0.0977,0.0112]]},"each seismo measurement takes 30 seconds":{"p":4,"r":[[0.1622,0.5766,0.2927,0.0112]]},"the noise floor of the sensor is relatively high compared to that of a low noise accelerometer":{"p":6,"r":[[0.2116,0.2979,0.2742,0.0112],[0.0881,0.3117,0.3419,0.0112]]},"it is not designed for measuring rapidly changing blood pressure":{"p":5,"r":[[0.4589,0.672,0.0264,0.0112],[0.0881,0.6858,0.4,0.0112]]},"participants biked at multiple intensities to raise their blood pressure":{"p":1,"r":[[0.408,0.4778,0.0773,0.0112],[0.0881,0.4916,0.3975,0.0112],[0.0881,0.5054,0.0985,0.0112]]},"the average pearson correlation coefficient across all participants is 0 55 and the average rmse is 5 2 mmhg across participants":{"p":5,"r":[[0.2084,0.152,0.277,0.0112],[0.0881,0.1658,0.3972,0.0112],[0.0881,0.1796,0.1818,0.0112]]},"we find the pearson correlation coefficient 0 81 with an rmse 6 7mmhg":{"p":5,"r":[[0.2827,0.2564,0.2027,0.0112],[0.0881,0.2702,0.3007,0.0112]]},"67 of absolute errors fall under 5 mmhg 87 fall under 10 mmhg and 94 fall under 15 mmhg":{"p":5,"r":[[0.1285,0.2841,0.3568,0.0112],[0.0881,0.2979,0.3223,0.0112]]},"the participant with the lowest correlation subject 4 has sessions where his her reference blood pressure remain unchanged even after intense biking":{"p":5,"r":[[0.2875,0.8242,0.1978,0.0112],[0.0881,0.8381,0.3972,0.0112],[0.0881,0.8519,0.4,0.0112]]},"our average correlation between ptt and dbp is comparatively high at 0 55":{"p":5,"r":[[0.6073,0.623,0.3146,0.0112],[0.5247,0.6368,0.1704,0.0112]]},"systems using a combination of ecg and ppg to measure ptt are actually measuring pulse arrival time pat pep ptt to estimate bp by wrongly assuming pep to be constant":{"p":1,"r":[[0.6423,0.1457,0.2795,0.0112],[0.5247,0.1595,0.3972,0.0112],[0.5242,0.1734,0.3977,0.0112],[0.5247,0.1872,0.1334,0.0112]]},"pcg does not provide the correct time to determine ptt as pcg captures the closing of the valves sound not the opening":{"p":2,"r":[[0.4184,0.623,0.0669,0.0112],[0.0881,0.6368,0.3999,0.0112],[0.0881,0.6507,0.3537,0.0112]]}}};
 PAPER_PAGES.pages = ["paper/p01.jpg","paper/p02.jpg","paper/p03.jpg","paper/p04.jpg","paper/p05.jpg","paper/p06.jpg","paper/p07.jpg","paper/p08.jpg","paper/p09.jpg"];
 // ================================================================ the windows a model names
 // A page's window (panel[name]) is a function that draws it, or one of the
@@ -10883,7 +10885,56 @@ const PCHIP = { x: 1822, y: 26, w: 60, h: 78 }; // the chip's place on the stage
 const pchip = document.getElementById("pchip"), preader = document.getElementById("preader"), pveil = document.getElementById("pveil");
 const prb = preader.querySelector(".prb"), prz = preader.querySelector(".prz");
 const P_FIT = 880, P_READ = 1560; // a page's width in the reader: the whole page, or wide enough to read a column
-let ptitle = null, pOpen = false, pZoom = false, pDivs = null;
+const pr3 = preader.querySelector(".pr3");
+let ptitle = null, pOpen = false, pZoom = 1, pDivs = null;
+const PDF_JS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/";
+let pDocument;
+const pVisible = new Set(), pRenders = new Map();
+
+function paperDocument() {
+  if (!pDocument) pDocument = import(PDF_JS + "pdf.min.mjs").then(pdfjs => {
+    pdfjs.GlobalWorkerOptions.workerSrc = PDF_JS + "pdf.worker.min.mjs";
+    return pdfjs.getDocument(new URL(PAPER.pdf, document.baseURI).href).promise;
+  });
+  return pDocument;
+}
+
+function paperRelease(d) {
+  pRenders.get(d)?.task?.cancel();
+  pRenders.delete(d);
+  d.querySelector("canvas")?.remove();
+}
+
+// Keep a bitmap only for pages in view. A completed draw replaces the preview
+// (or the previous zoom) only if the reader still wants that page and scale.
+async function paperDraw(d) {
+  if (!pOpen) return;
+  const width = Math.ceil(Math.max(d.clientWidth * pZoom, d.getBoundingClientRect().width) * devicePixelRatio);
+  if (pRenders.get(d)?.width === width) return;
+  pRenders.get(d)?.task?.cancel();
+  const job = { width };
+  pRenders.set(d, job);
+  try {
+    const doc = await paperDocument();
+    if (pRenders.get(d) !== job) return;
+    const page = await doc.getPage(Number(d.dataset.page));
+    if (pRenders.get(d) !== job) return;
+    const viewport = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = Math.ceil(viewport.height);
+    canvas.setAttribute("aria-hidden", "true");
+    job.task = page.render({ canvasContext: canvas.getContext("2d"), viewport });
+    await job.task.promise;
+    if (pRenders.get(d) !== job) return;
+    d.querySelector("canvas")?.remove();
+    d.querySelector("img").after(canvas);
+  } catch (error) {
+    if (pRenders.get(d) !== job) return;
+    paperRelease(d);
+    console.warn("Using the paper preview:", error.message);
+  }
+}
 // a sentence's words as tools/lib/quote.mjs reads them (tools/paper.mjs, keyOf): the key it is found under
 const pKey = (s) => (s.normalize("NFKC").replace(/­/g, "").replace(/(?<=\p{L})[-‐‑](?=\p{L})/gu, "").replace(/\[\s*\d+(?:\s*[,–-]\s*\d+)*\s*\]/g, " ").toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).join(" ");
 const pMoves = () => !reduce && !(navigator.webdriver && !(window.__sw || {}).fly);
@@ -10891,13 +10942,37 @@ const P_EASE = "cubic-bezier(.22, 1, .36, 1)";
 
 function paperBuild() {
   if (pDivs) return;
+  const observer = PAPER.pdf && typeof IntersectionObserver !== "undefined" && new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting && pOpen) { pVisible.add(target); paperDraw(target); }
+      else { pVisible.delete(target); paperRelease(target); }
+    }
+  }, { root: prb });
   pDivs = PAPER.pages.map((src, i) => {
     const d = document.createElement("div"), im = document.createElement("img"), [w, h] = (PAPER.sizes && PAPER.sizes[i]) || [PAPER.w, PAPER.h];
     d.className = "pp"; d.style.aspectRatio = `${w} / ${h}`; im.alt = `The paper, page ${i + 1}`; im.loading = "lazy"; im.decoding = "async"; im.src = src;
-    d.appendChild(im); prb.appendChild(d); return d;
+    d.dataset.page = i + 1;
+    d.appendChild(im); prb.appendChild(d);
+    if (observer) observer.observe(d);
+    return d;
   });
 }
-function paperZoom(z) { pZoom = z; prb.style.setProperty("--pw", (z ? P_READ : P_FIT) + "px"); prz.textContent = z ? "Whole page" : "Zoom in"; prz.setAttribute("aria-pressed", String(z)); }
+function paperZoom(z) {
+  pZoom = z;
+  prb.style.setProperty("--paper-zoom", z);
+  prz.textContent = z === 1 ? "Zoom in" : "Whole page";
+  prz.setAttribute("aria-pressed", String(z !== 1));
+  pr3.setAttribute("aria-pressed", String(z === 3));
+  for (const d of pVisible) paperDraw(d);
+}
+
+// Page and reader rectangles share the deck transform. Scroll distances are in
+// the reader's own CSS pixels even when the whole stage is scaled to the window.
+function paperAim(d, x, y, anchor = 0.5) {
+  const page = d.getBoundingClientRect(), view = prb.getBoundingClientRect(), scale = view.width / prb.offsetWidth;
+  prb.scrollLeft += (page.left + page.width * x - view.left) / scale - prb.clientWidth / 2;
+  prb.scrollTop += (page.top + page.height * y - view.top) / scale - prb.clientHeight * anchor;
+}
 // the reader's box as it starts from, or ends at, the chip
 const paperFromChip = () => `translate(${PCHIP.x - preader.offsetLeft}px, ${PCHIP.y - preader.offsetTop}px) scale(${PCHIP.w / preader.offsetWidth}, ${PCHIP.h / preader.offsetHeight})`;
 // open the paper: at a sentence's passage (its key, and the source the page gives it), or at its first page
@@ -10906,25 +10981,23 @@ function paperOpen(key, src) {
   paperBuild();
   const at = key ? PAPER.quotes[key] : null;
   for (const x of prb.querySelectorAll(".phl")) x.remove();
-  paperZoom(!!at);
   preader.querySelector(".prs").textContent = at ? `${src ? src + " · " : ""}page ${at.p + 1} of ${PAPER.n}` : `${PAPER.n} pages`;
   const was = pOpen; pOpen = true;
   preader.hidden = false; pveil.hidden = false; pchip.classList.add("gone");
-  let first = null;
+  paperZoom(at ? P_READ / P_FIT : 1);
   if (at) for (const [p, rs] of [[at.p, at.r], ...Object.entries(at.more || {})]) for (const r of rs) {
     const m = document.createElement("i"); m.className = "phl";
     m.style.cssText = `left:${(r[0] * 100).toFixed(2)}%;top:${(r[1] * 100).toFixed(2)}%;width:${(r[2] * 100).toFixed(2)}%;height:${(r[3] * 100).toFixed(2)}%`;
-    pDivs[+p].appendChild(m); if (!first) first = m;
+    pDivs[+p].appendChild(m);
   }
   if (at) {
     // the passage in the reader's middle: its lines on its first page
     const d = pDivs[at.p], x0 = Math.min(...at.r.map((r) => r[0])), x1 = Math.max(...at.r.map((r) => r[0] + r[2])), y0 = Math.min(...at.r.map((r) => r[1])), y1 = Math.max(...at.r.map((r) => r[1] + r[3]));
-    prb.scrollLeft = d.offsetLeft + ((x0 + x1) / 2) * d.offsetWidth - prb.clientWidth / 2;
     // (a figure's caption stands under it, a table's or an algorithm's title over it: the caption low or high in the
     // reader, so that what it names is in view with it; the user, 2026-11-15 20:40Z: a figure's reference opens the
     // paper at the figure, as a sentence's does at the sentence)
     const cap = /^fig/i.test(src || "") ? 0.86 : /^(table|alg)/i.test(src || "") ? 0.14 : 0.5;
-    prb.scrollTop = d.offsetTop + ((y0 + y1) / 2) * d.offsetHeight - prb.clientHeight * cap;
+    paperAim(d, (x0 + x1) / 2, (y0 + y1) / 2, cap);
   } else { prb.scrollLeft = 0; prb.scrollTop = 0; }
   if (!was && pMoves()) {
     preader.animate([{ transform: paperFromChip(), opacity: 0.4 }, { transform: "none", opacity: 1 }], { duration: 480, easing: P_EASE });
@@ -11009,13 +11082,16 @@ if (PAPER) {
   pchip.addEventListener("click", (e) => { e.stopPropagation(); paperOpen(null); });
   pveil.addEventListener("click", (e) => { e.stopPropagation(); paperClose(); });
   preader.querySelector(".prx").addEventListener("click", (e) => { e.stopPropagation(); paperClose(); });
-  prz.addEventListener("click", (e) => {
-    e.stopPropagation();
-    // the same point of the paper stays in the reader's middle
-    const w0 = pZoom ? P_READ : P_FIT, cx = (prb.scrollLeft + prb.clientWidth / 2) / prb.scrollWidth, cy = (prb.scrollTop + prb.clientHeight / 2) / prb.scrollHeight;
-    paperZoom(!pZoom);
-    if (w0) { prb.scrollLeft = cx * prb.scrollWidth - prb.clientWidth / 2; prb.scrollTop = cy * prb.scrollHeight - prb.clientHeight / 2; }
-  });
+  function zoomAtCenter(z) {
+    const view = prb.getBoundingClientRect(), cx = view.left + view.width / 2, cy = view.top + view.height / 2;
+    const d = pDivs.find(el => el.getBoundingClientRect().bottom >= cy) || pDivs.at(-1);
+    const box = d.getBoundingClientRect(), x = (cx - box.left) / box.width, y = (cy - box.top) / box.height;
+    paperZoom(z);
+    paperAim(d, x, y);
+  }
+  prz.addEventListener("click", () => zoomAtCenter(pZoom === 1 ? P_READ / P_FIT : 1));
+  pr3.addEventListener("click", () => zoomAtCenter(pZoom === 3 ? 1 : 3));
+  addEventListener("resize", () => { for (const d of pVisible) paperDraw(d); });
   // the reader keeps its own pointer, wheel and click: the page under it does not turn, and its scene is not dragged
   for (const el of [preader, pveil, pchip]) for (const t of ["pointerdown", "pointermove", "pointerup", "wheel", "click", "touchstart"]) el.addEventListener(t, (e) => e.stopPropagation(), { passive: true });
   // Escape closes it; while it is open the keys are the reader's (they scroll it), not the deck's
@@ -14350,7 +14426,7 @@ const FB_H2C = "https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2can
 const PAGE_THUMBS = {"about":"thumbs/about.jpg","all":"thumbs/all.jpg","c1":"thumbs/c1.jpg","c2":"thumbs/c2.jpg","c3":"thumbs/c3.jpg","c4":"thumbs/c4.jpg","demo":"thumbs/demo.jpg","exp-ablation":"thumbs/exp-ablation.jpg","exp-array":"thumbs/exp-array.jpg","exp-general":"thumbs/exp-general.jpg","exp-kg":"thumbs/exp-kg.jpg","exp-kg2":"thumbs/exp-kg2.jpg","exp-physics":"thumbs/exp-physics.jpg","exp-related":"thumbs/exp-related.jpg","exp-world":"thumbs/exp-world.jpg","explore":"thumbs/explore.jpg","gap":"thumbs/gap.jpg","how":"thumbs/how.jpg","idea":"thumbs/idea.jpg","inuse":"thumbs/inuse.jpg","level-1":"thumbs/level-1.jpg","motivation":"thumbs/motivation.jpg","open":"thumbs/open.jpg","s1":"thumbs/s1.jpg","s2":"thumbs/s2.jpg","s3":"thumbs/s3.jpg","s4":"thumbs/s4.jpg","see":"thumbs/see.jpg","sense2sim":"thumbs/sense2sim.jpg","sim-real":"thumbs/sim-real.jpg","start-2":"thumbs/start-2.jpg","start":"thumbs/start.jpg","terms":"thumbs/terms.jpg","title":"thumbs/title.jpg","use":"thumbs/use.jpg","who":"thumbs/who.jpg"};
 // what each answer says it came from: the simulation (its repository's name, Sense2Sim-<paper>), the kit's version and
 // the kind of reader (as picked on the first page, or the default kind marked "not picked"); tools/site.mjs fills S2S_SITE
-const S2S_SITE = {"name":"Sense2Sim-Seismo","kit":"6.0.0-alpha.91","title":"Seismo: Blood Pressure Monitoring using Built-in Smartphone Accelerometer and Camera","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-Seismo/","build":"20261201T121403","opening":true};
+const S2S_SITE = {"name":"Sense2Sim-Seismo","kit":"6.0.0-alpha.93","title":"Seismo: Blood Pressure Monitoring using Built-in Smartphone Accelerometer and Camera","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-Seismo/","build":"20261201T211943","opening":true};
 const s2sSite = () => S2S_SITE.name || (location.pathname.match(/\/(Sense2Sim-[^/]+)\//) || [])[1] || document.title;
 // (with the page's build: a note names the very version it was written on, so a step moved since can be found; the owner, 2026-11-28)
 const s2sKit = () => [S2S_SITE.kit, S2S_SITE.build].filter(Boolean).join(" · ");
